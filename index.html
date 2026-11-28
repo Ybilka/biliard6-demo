@@ -1,0 +1,456 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biliard Club 6 · Trnava</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Prvý nefajčiarsky biliardový klub v Trnave. Paulínska 22. Rezervujte si stôl online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0f0d;
+    --bg-2:#121714;
+    --felt:#14382a;
+    --felt-2:#0f2b20;
+    --brass:#c9a66b;
+    --brass-2:#e6cc98;
+    --cream:#efe8db;
+    --muted:#9c978c;
+    --line:rgba(239,232,219,.12);
+    --serif:"Cormorant Garamond", Georgia, serif;
+    --sans:"Manrope", system-ui, sans-serif;
+    --img-hero-1:url("https://images.unsplash.com/photo-1575406783317-6aa496ee42c8?auto=format&fit=crop&w=2000&q=80");
+    --img-hero-2:url("https://images.unsplash.com/photo-1645318589244-1651d341689f?auto=format&fit=crop&w=2000&q=80");
+    --img-hero-3:url("https://images.unsplash.com/photo-1742559398446-4dccfedc337c?auto=format&fit=crop&w=2000&q=80");
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--cream);font-family:var(--sans);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{width:min(1240px,100% - 48px);margin-inline:auto}
+  .eyebrow{font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--brass)}
+  h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.01em}
+  em{font-style:italic;color:var(--brass-2)}
+
+  /* ---------- 6-ball logo ---------- */
+  .ball{--s:38px;width:var(--s);height:var(--s);border-radius:50%;flex:none;position:relative;
+    background:radial-gradient(circle at 32% 28%,#4fae7e 0%,#1d7a4c 38%,#0d4a2d 75%,#062619 100%);
+    box-shadow:inset -4px -6px 10px rgba(0,0,0,.45),0 4px 14px rgba(0,0,0,.4)}
+  .ball::before{content:"";position:absolute;inset:26%;border-radius:50%;background:#f6f1e6;box-shadow:inset -1px -2px 3px rgba(0,0,0,.18)}
+  .ball::after{content:"6";position:absolute;inset:0;display:grid;place-items:center;font:600 calc(var(--s)*.3)/1 var(--sans);color:#111}
+
+  /* ---------- nav ---------- */
+  .nav{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,backdrop-filter .4s,border-color .4s;border-bottom:1px solid transparent}
+  .nav.scrolled{background:rgba(12,15,13,.78);backdrop-filter:blur(14px);border-color:var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:84px}
+  .brand{display:flex;align-items:center;gap:14px}
+  .brand-name{font-family:var(--serif);font-size:1.45rem;line-height:1}
+  .brand-name small{display:block;font-family:var(--sans);font-size:.6rem;letter-spacing:.34em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+  .nav-links{display:flex;gap:38px;font-size:.82rem;letter-spacing:.08em}
+  .nav-links a{opacity:.8;transition:opacity .2s,color .2s}
+  .nav-links a:hover{opacity:1;color:var(--brass-2)}
+  .btn{display:inline-flex;align-items:center;gap:12px;padding:15px 28px;border:1px solid var(--brass);color:var(--cream);font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;transition:background .3s,color .3s;white-space:nowrap}
+  .btn:hover{background:var(--brass);color:#14110b}
+  .btn.solid{background:var(--brass);color:#14110b}
+  .btn.solid:hover{background:var(--brass-2)}
+  .btn .arr{transition:transform .3s}
+  .btn:hover .arr{transform:translateX(4px)}
+  .nav .btn{padding:12px 22px}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative;height:100svh;min-height:640px;overflow:hidden;display:flex;align-items:flex-end}
+  .slides{position:absolute;inset:0}
+  .slide{position:absolute;inset:-4%;background-size:cover;background-position:center;opacity:0;transform:scale(1.08);transition:opacity 2.2s ease}
+  .slide.on{opacity:1;animation:kb 12s ease-out forwards}
+  @keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+  .hero::after{content:"";position:absolute;inset:0;background:
+      linear-gradient(180deg,rgba(12,15,13,.55) 0%,rgba(12,15,13,.15) 35%,rgba(12,15,13,.6) 70%,var(--bg) 100%),
+      radial-gradient(ellipse at 20% 80%,rgba(12,15,13,.6),transparent 60%)}
+  .hero-inner{position:relative;z-index:2;padding-bottom:9vh}
+  .hero h1{font-size:clamp(3.4rem,10vw,9.5rem);margin:22px 0 28px;max-width:11ch}
+  .hero h1 .six{font-style:italic;color:var(--brass-2)}
+  .hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+  .hero p.lead{max-width:430px;color:rgba(239,232,219,.82);font-size:1.02rem}
+  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-meta{position:absolute;z-index:2;right:24px;top:50%;transform:translateY(-50%) rotate(90deg);transform-origin:right center;font-size:.66rem;letter-spacing:.4em;text-transform:uppercase;color:var(--muted)}
+  .dots{display:flex;gap:8px;margin-top:38px}
+  .dots i{width:28px;height:2px;background:rgba(239,232,219,.25);transition:background .5s}
+  .dots i.on{background:var(--brass)}
+
+  /* ---------- marquee ---------- */
+  .marquee{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;background:var(--bg)}
+  .track{display:flex;gap:56px;width:max-content;animation:mq 38s linear infinite;font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.2rem);font-style:italic;color:rgba(239,232,219,.55)}
+  .track span{display:flex;align-items:center;gap:56px;white-space:nowrap}
+  .track span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--brass)}
+  @keyframes mq{to{transform:translateX(-50%)}}
+
+  /* ---------- sections ---------- */
+  section{position:relative}
+  .pad{padding:clamp(90px,13vw,170px) 0}
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:64px;flex-wrap:wrap}
+  .sec-head h2{font-size:clamp(2.6rem,6vw,5rem);max-width:14ch;margin-top:18px}
+  .sec-head p{max-width:380px;color:var(--muted)}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(40px,7vw,110px);align-items:center}
+  .about-img{position:relative;aspect-ratio:4/5;overflow:hidden}
+  .about-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s ease}
+  .about-img:hover img{transform:scale(1.04)}
+  .about-img .tag{position:absolute;left:-1px;bottom:-1px;background:var(--bg);padding:22px 28px 0 0;display:flex;align-items:center;gap:16px}
+  .about-img .tag .ball{--s:64px}
+  .about-img .tag div{font-family:var(--serif);font-size:1.3rem;line-height:1.15}
+  .about-img .tag small{display:block;font-family:var(--sans);font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+  .about h2{font-size:clamp(2.5rem,5vw,4.4rem);margin:20px 0 30px}
+  .about p{color:rgba(239,232,219,.72);margin-bottom:18px;max-width:520px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:48px;border-top:1px solid var(--line)}
+  .stat{padding:26px 0 0}
+  .stat + .stat{padding-left:24px;border-left:1px solid var(--line)}
+  .stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,4vw,3.4rem);line-height:1;color:var(--brass-2)}
+  .stat span{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+
+  /* tables */
+  .tables{background:linear-gradient(180deg,var(--bg) 0%,var(--felt-2) 18%,var(--felt) 60%,var(--felt-2) 85%,var(--bg) 100%)}
+  .tables::before{content:"";position:absolute;inset:0;opacity:.18;pointer-events:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;position:relative}
+  .card{position:relative;overflow:hidden;background:rgba(8,20,14,.55);border:1px solid rgba(201,166,107,.22);display:flex;flex-direction:column;transition:border-color .4s,transform .5s}
+  .card:hover{border-color:var(--brass);transform:translateY(-6px)}
+  .card-img{aspect-ratio:4/3;overflow:hidden}
+  .card-img img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) brightness(.85);transition:transform 1.2s,filter .6s}
+  .card:hover .card-img img{transform:scale(1.06);filter:saturate(1) brightness(1)}
+  .card-body{padding:30px 30px 34px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .card .num{font-family:var(--serif);font-size:3.6rem;line-height:.8;color:var(--brass);font-style:italic}
+  .card h3{font-size:1.9rem}
+  .card p{color:rgba(239,232,219,.66);font-size:.95rem;flex:1}
+  .card .link{margin-top:10px;font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brass-2);display:flex;align-items:center;gap:10px}
+  .durations{display:flex;justify-content:center;gap:12px;margin-top:56px;flex-wrap:wrap;position:relative}
+  .durations span{padding:10px 20px;border:1px solid var(--line);border-radius:99px;font-size:.8rem;color:rgba(239,232,219,.75)}
+
+  /* gallery */
+  .gallery{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(120px,14vw,190px);gap:14px}
+  .g{overflow:hidden;position:relative}
+  .g img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease,filter .6s;filter:brightness(.88)}
+  .g:hover img{transform:scale(1.05);filter:brightness(1)}
+  .g1{grid-column:1/6;grid-row:span 3}
+  .g2{grid-column:6/10;grid-row:span 2}
+  .g3{grid-column:10/13;grid-row:span 2}
+  .g4{grid-column:6/9;grid-row:span 2}
+  .g5{grid-column:9/13;grid-row:span 2}
+  .g6{grid-column:1/6;grid-row:span 1}
+  .g6{display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:var(--bg-2);border:1px solid var(--line)}
+  .g6 p{font-family:var(--serif);font-size:1.5rem;font-style:italic}
+  .g6 a{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;color:var(--brass-2)}
+
+  /* quote */
+  .quote{text-align:center}
+  .quote blockquote{font-family:var(--serif);font-size:clamp(2rem,4.6vw,3.8rem);line-height:1.15;max-width:22ch;margin:26px auto 30px}
+  .stars{color:var(--brass);letter-spacing:.3em;font-size:.9rem}
+  .quote cite{font-style:normal;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+  /* visit */
+  .visit{display:grid;grid-template-columns:1fr 1.15fr;border:1px solid var(--line)}
+  .visit-info{padding:clamp(36px,5vw,64px);display:flex;flex-direction:column;gap:38px;background:var(--bg-2)}
+  .visit-info h2{font-size:clamp(2.4rem,4.4vw,3.8rem);margin-top:16px}
+  .hours{list-style:none}
+  .hours li{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+  .hours li span:last-child{font-family:var(--serif);font-size:1.2rem;color:var(--brass-2)}
+  .hours li.today span:first-child{color:var(--brass-2)}
+  .hours li.today span:first-child::after{content:" · dnes";color:var(--muted);font-size:.8rem}
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+  .contact small{display:block;font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .contact a,.contact div > span{font-family:var(--serif);font-size:1.35rem;line-height:1.3}
+  .contact a:hover{color:var(--brass-2)}
+  .map{position:relative;min-height:520px;background:#1a1f1c}
+  .map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) invert(.92) contrast(.88) sepia(.15)}
+
+  /* cta */
+  .cta{position:relative;overflow:hidden;text-align:center}
+  .cta-bg{position:absolute;inset:0;background:var(--img-hero-2) center/cover;opacity:.32;transform:scale(1.1)}
+  .cta::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(12,15,13,.35),var(--bg) 78%)}
+  .cta .wrap{position:relative;z-index:2}
+  .cta .ball{--s:86px;margin:0 auto 34px;display:block}
+  .cta h2{font-size:clamp(3rem,8vw,7rem);margin-bottom:22px}
+  .cta p{color:rgba(239,232,219,.75);margin-bottom:42px}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:40px 0;font-size:.82rem;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .socials{display:flex;gap:22px}
+  .socials a{display:flex;align-items:center;gap:8px;transition:color .2s}
+  .socials a:hover{color:var(--brass-2)}
+  .socials svg{width:16px;height:16px}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+  .rv.in{opacity:1;transform:none}
+  .rv.d1{transition-delay:.12s}.rv.d2{transition-delay:.24s}.rv.d3{transition-delay:.36s}
+
+  /* mobile bar */
+  .mbar{display:none}
+
+  @media (max-width:960px){
+    .nav-links{display:none}
+    .about,.visit{grid-template-columns:1fr}
+    .cards{grid-template-columns:1fr}
+    .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:180px}
+    .g1,.g2,.g3,.g4,.g5,.g6{grid-column:auto;grid-row:span 1}
+    .g1{grid-column:1/3;grid-row:span 2}
+    .g6{grid-column:1/3;flex-direction:column;justify-content:center;gap:10px;text-align:center}
+    .hero-meta{display:none}
+    .map{min-height:360px}
+  }
+  @media (max-width:600px){
+    .wrap{width:calc(100% - 32px)}
+    .nav .btn{display:none}
+    .contact{grid-template-columns:1fr}
+    .stats{grid-template-columns:1fr 1fr 1fr}
+    .stat + .stat{padding-left:14px}
+    .hero-ctas .btn{flex:1;justify-content:center}
+    .mbar{display:flex;position:fixed;inset:auto 0 0;z-index:60;background:rgba(12,15,13,.92);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:10px}
+    .mbar a{flex:1;justify-content:center;padding:13px 10px}
+    footer{padding-bottom:110px}
+  }
+  /* screenshot mode (?shot=HEIGHT) */
+  .shot .hero{height:var(--shot-h);min-height:0}
+  .shot .hero-inner{padding-bottom:calc(var(--shot-h) * .09)}
+  .shot .rv{opacity:1;transform:none;transition:none}
+  .shot .mbar{display:none}
+  .shot footer{padding-bottom:40px}
+  @media (prefers-reduced-motion:reduce){
+    .slide.on,.track{animation:none}
+    .rv{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap">
+    <a href="#top" class="brand" aria-label="Biliard Club 6">
+      <span class="ball" aria-hidden="true"></span>
+      <span class="brand-name">Biliard Club 6<small>Trnava · biliard &amp; bar</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#klub">Klub</a>
+      <a href="#stoly">Stoly</a>
+      <a href="#galeria">Galéria</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="btn" href="https://services.bookio.com/biliard-club-6/widget?lang=sk" target="_blank" rel="noopener">Rezervovať <span class="arr">→</span></a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="slides" aria-hidden="true">
+    <div class="slide on" style="background-image:var(--img-hero-1)"></div>
+    <div class="slide" style="background-image:var(--img-hero-2)"></div>
+    <div class="slide" style="background-image:var(--img-hero-3)"></div>
+  </div>
+  <div class="hero-meta">Paulínska 22 — Trnava</div>
+  <div class="wrap hero-inner">
+    <div class="eyebrow rv">Prvý nefajčiarsky biliardový klub v Trnave</div>
+    <h1 class="rv d1">Večer pri stole <span class="six">č. 6</span></h1>
+    <div class="hero-row">
+      <p class="lead rv d2">Čistý vzduch, dobre vyrovnané stoly, tlmené svetlo a niečo dobré na pitie. Príďte si zahrať s partiou — stôl si rezervujete za pár sekúnd.</p>
+      <div class="hero-ctas rv d3">
+        <a class="btn solid" href="https://services.bookio.com/biliard-club-6/widget?lang=sk" target="_blank" rel="noopener">Rezervovať stôl <span class="arr">→</span></a>
+        <a class="btn" href="tel:+421905711666">0905 711 666</a>
+      </div>
+    </div>
+    <div class="dots" id="dots"><i class="on"></i><i></i><i></i></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>Nefajčiarsky klub</span><span>Pool biliard</span><span>Bar &amp; drinky</span><span>Rezervácia online</span><span>Otvorené do 02:00</span><span>Partia, rande, firemná akcia</span>
+    <span>Nefajčiarsky klub</span><span>Pool biliard</span><span>Bar &amp; drinky</span><span>Rezervácia online</span><span>Otvorené do 02:00</span><span>Partia, rande, firemná akcia</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="pad" id="klub">
+  <div class="wrap about">
+    <div class="about-img rv">
+      <img src="https://images.unsplash.com/photo-1574340085851-db19e3b16d51?auto=format&fit=crop&w=1200&q=80" alt="Biliardový stôl pod lampou" loading="lazy">
+      <div class="tag"><span class="ball" aria-hidden="true"></span><div>Biliard Club „6“<small>Paulínska 22, Trnava</small></div></div>
+    </div>
+    <div>
+      <div class="eyebrow rv">O klube</div>
+      <h2 class="rv d1">Biliard tak, ako <em>má byť</em></h2>
+      <p class="rv d2">Sme prvý nefajčiarsky biliardový klub v Trnave. Žiadny dym v očiach, žiadne oblečenie páchnuce od cigariet — len zelené súkno, cinkot gúľ a dobrá spoločnosť.</p>
+      <p class="rv d2">Hostia si u nás cenia pohodovú atmosféru, kvalitné stoly a ochotnú obsluhu. Na bare nájdete dobrý výber nápojov aj niečo malé na zahryznutie.</p>
+      <div class="stats rv d3">
+        <div class="stat"><b>4.7</b><span>Hodnotenie</span></div>
+        <div class="stat"><b>0%</b><span>Dymu</span></div>
+        <div class="stat"><b>02:00</b><span>Pi – So</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TABLES -->
+<section class="pad tables" id="stoly">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow rv">Vyberte si miesto</div>
+        <h2 class="rv d1">Každý stôl má <em>svoj charakter</em></h2>
+      </div>
+      <p class="rv d2">Rezervujte konkrétny stôl na 1, 2 alebo 3 hodiny. Ak je termín obsadený, môžete sa zapísať ako náhradník.</p>
+    </div>
+    <div class="cards">
+      <a class="card rv" href="https://services.bookio.com/biliard-club-6/widget?lang=sk" target="_blank" rel="noopener">
+        <div class="card-img"><img src="https://images.unsplash.com/photo-1535066925810-38b22c6b8255?auto=format&fit=crop&w=900&q=80" alt="Stôl s vysokým sedením" loading="lazy"></div>
+        <div class="card-body">
+          <span class="num">II</span>
+          <h3>Vysoké sedenie</h3>
+          <p>Barové stoličky priamo pri hre — ideálne pre partiu, ktorá chce byť stále v akcii.</p>
+          <span class="link">Rezervovať stôl II <span>→</span></span>
+        </div>
+      </a>
+      <a class="card rv d1" href="https://services.bookio.com/biliard-club-6/widget?lang=sk" target="_blank" rel="noopener">
+        <div class="card-img"><img src="https://images.unsplash.com/photo-1544070928-135893793bdc?auto=format&fit=crop&w=900&q=80" alt="Stôl pri bare" loading="lazy"></div>
+        <div class="card-body">
+          <span class="num">III</span>
+          <h3>Sedenie pri bare</h3>
+          <p>Najbližšie k drinkom. Medzi štrkmi si stihnete objednať ďalšie kolo.</p>
+          <span class="link">Rezervovať stôl III <span>→</span></span>
+        </div>
+      </a>
+      <a class="card rv d2" href="https://services.bookio.com/biliard-club-6/widget?lang=sk" target="_blank" rel="noopener">
+        <div class="card-img"><img src="https://images.unsplash.com/photo-1645318589244-1651d341689f?auto=format&fit=crop&w=900&q=80" alt="Stôl so sedením v boxe" loading="lazy"></div>
+        <div class="card-body">
+          <span class="num">IV</span>
+          <h3>Sedenie v boxe</h3>
+          <p>Pohodlný box pre väčšiu skupinu, oslavu alebo pokojnejší večer s priateľmi.</p>
+          <span class="link">Rezervovať stôl IV <span>→</span></span>
+        </div>
+      </a>
+    </div>
+    <div class="durations rv">
+      <span>1 hodina</span><span>2 hodiny</span><span>3 hodiny</span>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="pad" id="galeria">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="eyebrow rv">Atmosféra</div>
+        <h2 class="rv d1">Svetlo, súkno, <em>ticho pred úderom</em></h2>
+      </div>
+    </div>
+    <div class="gallery">
+      <div class="g g1 rv"><img src="https://images.unsplash.com/photo-1742559398528-eb921c803305?auto=format&fit=crop&w=1200&q=80" alt="" loading="lazy"></div>
+      <div class="g g2 rv d1"><img src="https://images.unsplash.com/photo-1776513726158-403f72e6e5a2?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy"></div>
+      <div class="g g3 rv d2"><img src="https://images.unsplash.com/photo-1618782372036-4d55a97dccbb?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy"></div>
+      <div class="g g4 rv d1"><img src="https://images.unsplash.com/photo-1642376826232-3d2f86692bb5?auto=format&fit=crop&w=700&q=80" alt="" loading="lazy"></div>
+      <div class="g g5 rv d2"><img src="https://images.unsplash.com/photo-1692115272001-978ff4a5e848?auto=format&fit=crop&w=900&q=80" alt="" loading="lazy"></div>
+      <div class="g g6 rv"><p>Viac fotiek na Instagrame</p><a href="https://www.instagram.com/biliardclubtrnava6/" target="_blank" rel="noopener">@biliardclubtrnava6 →</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<section class="pad quote" style="padding-top:0">
+  <div class="wrap">
+    <div class="stars rv">★★★★★</div>
+    <blockquote class="rv d1">„Výborná atmosféra, kvalitné stoly a príjemný priestor na stretnutie s partiou.“</blockquote>
+    <cite class="rv d2">Hodnotenie 4.7 · 27 recenzií</cite>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="pad" id="kontakt" style="padding-top:0">
+  <div class="wrap visit rv">
+    <div class="visit-info">
+      <div>
+        <div class="eyebrow">Navštívte nás</div>
+        <h2>Otváracie <em>hodiny</em></h2>
+      </div>
+      <ul class="hours" id="hours">
+        <li data-d="1"><span>Pondelok</span><span>17:00 – 24:00</span></li>
+        <li data-d="2"><span>Utorok</span><span>17:00 – 24:00</span></li>
+        <li data-d="3"><span>Streda</span><span>17:00 – 24:00</span></li>
+        <li data-d="4"><span>Štvrtok</span><span>17:00 – 24:00</span></li>
+        <li data-d="5"><span>Piatok</span><span>17:00 – 02:00</span></li>
+        <li data-d="6"><span>Sobota</span><span>17:00 – 02:00</span></li>
+        <li data-d="0"><span>Nedeľa</span><span>17:00 – 24:00</span></li>
+      </ul>
+      <div class="contact">
+        <div><small>Adresa</small><a href="https://maps.google.com/?q=Paulínska+22,+917+01+Trnava" target="_blank" rel="noopener">Paulínska 22<br>917 01 Trnava</a></div>
+        <div><small>Telefón (po 17:00)</small><a href="tel:+421905711666">+421 905 711 666</a></div>
+      </div>
+    </div>
+    <div class="map">
+      <iframe title="Mapa – Paulínska 22, Trnava" referrerpolicy="no-referrer-when-downgrade"
+        src="https://maps.google.com/maps?q=Paul%C3%ADnska%2022%2C%20917%2001%20Trnava&z=16&hl=sk&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="pad cta">
+  <div class="cta-bg" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="ball rv" aria-hidden="true"></span>
+    <h2 class="rv d1">Váš stôl <em>čaká</em></h2>
+    <p class="rv d2">Vyberte si stôl, dĺžku hry a čas. Hotovo.</p>
+    <a class="btn solid rv d3" href="https://services.bookio.com/biliard-club-6/widget?lang=sk" target="_blank" rel="noopener">Rezervovať online <span class="arr">→</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><span class="ball" style="--s:28px" aria-hidden="true"></span><span>© <span id="yr">2026</span> Biliard Club „6“ Trnava</span></div>
+    <div class="socials">
+      <a href="https://www.facebook.com/p/Billiard-6-Trnava-100063444147086/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.2-1.3 1.4-1.3H17V2.2C16.7 2.1 15.7 2 14.6 2 12.2 2 10.6 3.4 10.6 6.1V8H8v3.2h2.6V22H14V11.2h2.6L17 8h-3z"/></svg>Facebook</a>
+      <a href="https://www.instagram.com/biliardclubtrnava6/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<div class="mbar">
+  <a class="btn" href="tel:+421905711666">Zavolať</a>
+  <a class="btn solid" href="https://services.bookio.com/biliard-club-6/widget?lang=sk" target="_blank" rel="noopener">Rezervovať</a>
+</div>
+
+<script>
+  // screenshot mode
+  const shotH=new URLSearchParams(location.search).get('shot');
+  if(shotH){document.documentElement.classList.add('shot');document.documentElement.style.setProperty('--shot-h',shotH+'px')}
+  // nav background on scroll
+  const nav=document.getElementById('nav');
+  const onScroll=()=>nav.classList.toggle('scrolled',scrollY>40);
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // hero slideshow
+  const slides=[...document.querySelectorAll('.slide')],dots=[...document.querySelectorAll('#dots i')];
+  let cur=0;
+  setInterval(()=>{
+    slides[cur].classList.remove('on');dots[cur].classList.remove('on');
+    cur=(cur+1)%slides.length;
+    slides[cur].classList.add('on');dots[cur].classList.add('on');
+  },6500);
+
+  // reveal on scroll
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  // highlight today
+  const today=new Date().getDay();
+  if(!shotH) document.querySelector(`#hours li[data-d="${today}"]`)?.classList.add('today');
+  document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
